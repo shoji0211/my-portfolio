@@ -161,7 +161,7 @@ export default function Home() {
 
       {/* CTA Section */}
       <section className="py-24 px-6 text-center bg-white border-t border-slate-100">
-        <h3 className="text-3xl font-bold mb-6 text-slate-800">Let's work together.</h3>
+        <h3 className="text-3xl font-bold mb-6 text-slate-800">Let&apos;s work together.</h3>
         <p className="text-slate-500 mb-8">お仕事のご相談、お待ちしております。</p>
         <Link href="/contact" className="inline-block px-10 py-4 bg-slate-700 text-white rounded-full font-bold hover:bg-slate-500 transition shadow-lg">
           お問い合わせはこちら
