@@ -1,13 +1,8 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import CtaSection from '../components/CtaSection';
 import SectionHeading from '../components/SectionHeading';
 import { featuredWorks } from '../data/works';
-
-export const metadata: Metadata = {
-  alternates: { canonical: '/' },
-};
 
 const services = [
   {
@@ -56,15 +51,16 @@ export default function Home() {
   return (
     <>
       <section className="px-5 pb-20 pt-12 sm:px-8 sm:pb-28 sm:pt-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
-          <div>
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:gap-12 xl:gap-16">
+          <div className="lg:pr-4 xl:pr-6">
             <p className="mb-5 inline-flex rounded-full border border-[#C7D4CF] bg-white px-4 py-2 text-sm font-bold text-[#3F665C]">
               栃木・宇都宮を拠点に、全国オンライン対応
             </p>
-            <h1 className="max-w-3xl text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-[#23364B]">
-              お店や事業の魅力を、<span className="text-[#3F665C]">伝わる</span>ホームページに。
+            <h1 className="text-[clamp(1.625rem,7.4vw,2.375rem)] font-bold leading-[1.24] tracking-[-0.025em] text-[#23364B] lg:text-[clamp(2.25rem,3.5vw,3.125rem)]">
+              お店や事業の魅力を、<br />
+              <span className="text-[#3F665C]">伝わる</span>ホームページに。
             </h1>
-            <p className="mt-7 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+            <p className="mt-6 max-w-[29rem] text-base leading-8 text-slate-600 sm:text-lg">
               個人店・小規模事業者のホームページ・LP・WordPress制作に対応。デザインからコーディングまで、一貫してお手伝いします。
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">

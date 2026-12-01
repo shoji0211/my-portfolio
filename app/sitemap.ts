@@ -1,8 +1,12 @@
 import type { MetadataRoute } from 'next';
+import { siteUrl } from '../lib/site-url';
 
-const baseUrl = 'https://my-portfolio-nu-tan-69.vercel.app';
+export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = siteUrl;
+  if (!baseUrl) return [];
+
   return [
     { url: baseUrl, changeFrequency: 'monthly', priority: 1 },
     { url: `${baseUrl}/works`, changeFrequency: 'monthly', priority: 0.8 },

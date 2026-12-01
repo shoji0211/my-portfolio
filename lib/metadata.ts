@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { siteUrl } from './site-url';
 
 const ogImage = {
   url: '/hero-workspace.webp',
@@ -23,22 +24,21 @@ export function createPageMetadata({
   return {
     title,
     description,
-    alternates: { canonical: path },
+    ...(siteUrl && { alternates: { canonical: path } }),
     openGraph: {
       title: fullTitle,
       description,
-      url: path,
       siteName: 'MS WEB',
       locale: 'ja_JP',
       type: 'website',
-      images: [ogImage],
+      ...(siteUrl && { url: path, images: [ogImage] }),
     },
     twitter: {
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      images: [ogImage.url],
+      ...(siteUrl && { images: [ogImage.url] }),
     },
-    ...(noIndex ? { robots: { index: false, follow: true } } : {}),
+    ...(noIndex ? { robots: { index: false, follow: Boolean(siteUrl) } } : {}),
   };
 }

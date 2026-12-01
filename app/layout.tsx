@@ -1,41 +1,40 @@
 import type { Metadata } from 'next';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import { siteUrl } from '../lib/site-url';
 import './globals.css';
 
-const siteUrl = 'https://my-portfolio-nu-tan-69.vercel.app';
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  ...(siteUrl
+    ? { metadataBase: new URL(siteUrl), alternates: { canonical: '/' } }
+    : { robots: { index: false, follow: false } }),
   title: {
     template: '%s | MS WEB',
     default: 'MS WEB｜個人店・小規模事業者のWeb制作',
   },
   description:
     '栃木・宇都宮を拠点に、個人店・小規模事業者のホームページ・LP・WordPress制作に対応。全国オンラインでご相談いただけます。',
-  alternates: { canonical: '/' },
   openGraph: {
     title: 'MS WEB｜個人店・小規模事業者のWeb制作',
     description:
       'ホームページ・LP・WordPressを、デザインからコーディングまで一貫してお手伝いします。',
-    url: siteUrl,
     siteName: 'MS WEB',
     locale: 'ja_JP',
     type: 'website',
-    images: [
+    ...(siteUrl && { url: siteUrl, images: [
       {
         url: '/hero-workspace.webp',
         width: 1800,
         height: 982,
         alt: 'Web制作の作業環境',
       },
-    ],
+    ] }),
   },
   twitter: {
     card: 'summary_large_image',
     title: 'MS WEB｜個人店・小規模事業者のWeb制作',
     description: '栃木・宇都宮を拠点に、全国オンラインでWeb制作に対応します。',
-    images: ['/hero-workspace.webp'],
+    ...(siteUrl && { images: ['/hero-workspace.webp'] }),
   },
 };
 
@@ -43,7 +42,7 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: 'MS WEB',
-  url: siteUrl,
+  ...(siteUrl && { url: siteUrl }),
   description:
     '個人店・小規模事業者向けのホームページ制作、LP制作、WordPress制作・改修サービス。',
   areaServed: ['栃木県', '日本'],

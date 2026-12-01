@@ -1,11 +1,16 @@
 import type { MetadataRoute } from 'next';
+import { siteUrl } from '../lib/site-url';
+
+export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
+  if (!siteUrl) return { rules: { userAgent: '*', disallow: '/' } };
+
   return {
     rules: {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://my-portfolio-nu-tan-69.vercel.app/sitemap.xml',
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }
