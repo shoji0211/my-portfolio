@@ -1,48 +1,75 @@
+import type { Metadata } from 'next';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+import './globals.css';
 
-import type { Metadata } from "next";
-// 作った部品を読み込む
-import Header from "../components/Header";
-import Footer from "../components/Footer";
-import "./globals.css";
+const siteUrl = 'https://my-portfolio-nu-tan-69.vercel.app';
 
 export const metadata: Metadata = {
-  // サイトのタイトル（ブラウザのタブに表示される名前）
+  metadataBase: new URL(siteUrl),
   title: {
-    template: '%s | My Portfolio', // ページごとのタイトルの後ろに付く定型文
-    default: 'My Portfolio - Web Designer & Developer', // デフォルトのタイトル
+    template: '%s | MS WEB',
+    default: 'MS WEB｜個人店・小規模事業者のWeb制作',
   },
-  // サイトの説明文（Google検索の結果に出る文章）
-  description: "FigmaとNext.jsを専門とするWebデザイナーのポートフォリオサイトです。ビジネス課題を解決するデザインと実装を提供します。",
-  
-  // SNSでシェアされた時の設定 (OGP)
+  description:
+    '栃木・宇都宮を拠点に、個人店・小規模事業者のホームページ・LP・WordPress制作に対応。全国オンラインでご相談いただけます。',
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'My Portfolio - Web Designer',
-    description: 'Webデザイナーのポートフォリオサイトです。',
-    url: 'https://my-portfolio-nu-tan-69.vercel.app/', 
-    siteName: 'My Portfolio',
+    title: 'MS WEB｜個人店・小規模事業者のWeb制作',
+    description:
+      'ホームページ・LP・WordPressを、デザインからコーディングまで一貫してお手伝いします。',
+    url: siteUrl,
+    siteName: 'MS WEB',
     locale: 'ja_JP',
     type: 'website',
+    images: [
+      {
+        url: '/hero-workspace.webp',
+        width: 1800,
+        height: 982,
+        alt: 'Web制作の作業環境',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'MS WEB｜個人店・小規模事業者のWeb制作',
+    description: '栃木・宇都宮を拠点に、全国オンラインでWeb制作に対応します。',
+    images: ['/hero-workspace.webp'],
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'MS WEB',
+  url: siteUrl,
+  description:
+    '個人店・小規模事業者向けのホームページ制作、LP制作、WordPress制作・改修サービス。',
+  areaServed: ['栃木県', '日本'],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: '宇都宮市',
+    addressRegion: '栃木県',
+    addressCountry: 'JP',
+  },
+  serviceType: ['ホームページ制作', 'LP制作', 'WordPress制作・改修'],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ja">
-      <body className="flex flex-col min-h-screen">
-        {/* 全ページ共通のヘッダー */}
+      <body className="flex min-h-screen flex-col">
+        <a
+          href="#main-content"
+          className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-[#23364B] px-4 py-3 font-bold text-white transition focus:translate-y-0"
+        >
+          本文へ移動
+        </a>
         <Header />
-        
-        {/* ここ(children)に各ページの中身が入る */}
-        <main className="flex-1">
-          {children}
-        </main>
-
-        {/* 全ページ共通のフッター */}
+        <main id="main-content" className="flex-1">{children}</main>
         <Footer />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       </body>
     </html>
   );

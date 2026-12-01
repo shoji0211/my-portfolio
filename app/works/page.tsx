@@ -1,123 +1,68 @@
-import Link from 'next/link';
+import type { Metadata } from 'next';
 import Image from 'next/image';
+import CtaSection from '../../components/CtaSection';
+import { featuredWorks } from '../../data/works';
+import { createPageMetadata } from '../../lib/metadata';
 
-// 型定義（TypeScriptのエラーを防ぐため）
-type Work = {
-  id: number;
-  title: string;
-  category: string;
-  description: string;
-  image: string;
-  demoUrl?: string; // ? は「無くてもOK」という意味
-};
+export const metadata: Metadata = createPageMetadata({
+  title: '制作実績',
+  description: 'MS WEBの自主制作実績をご紹介します。コスメLPとフィットネスLPは、デザインからコーディングまで一貫して制作しています。',
+  path: '/works',
+});
 
 export default function Works() {
-  const works: Work[] = [
-    
-    {
-      id: 5,
-      title: "コスメブランド『ミヤスキン』LP",
-      category: "Landing Page / Web Design",
-      description: "100%ナチュラル成分を訴求したスキンケア商品のランディングページ。「肌悩みゼロへ」というキャッチコピーを中心に、清潔感と信頼感のあるデザインで構成。CV（購入）への導線を意識したレイアウトです。",
-      image: "/cosme-lp.jpg", // ※注意: publicフォルダにこの名前で画像を入れる必要があります
-      demoUrl: "/cosme-lp/index.html",
-    },
-    {
-      id: 0,
-      title: "My Portfolio (当サイト)",
-      category: "Next.js / Tailwind CSS",
-      description: "私自身のポートフォリオサイトです。Next.js (App Router) を使用し、高速なページ遷移とSEOを意識した設計を行いました。お問い合わせフォームも実装済みです。",
-      image: "/portfolio-capture.jpg",
-      demoUrl:"https://my-portfolio-nu-tan-69.vercel.app/",
-    },
-    {
-      id: 1,
-      title: "フィットネスLPデザイン",
-      category: "Web Design / Web Design",
-      description: "初心者向けフィットネスジムのランディングページデザインで元気なイメージを表現しました。Figmaでワイヤーフレームからデザインカンプまで制作。",
-      image: "/fitness-lp.jpg",
-      demoUrl: "/fitness-lp/index.html",
-    },
-    {
-      id: 2,
-      title: "IT企業コーポレートサイト",
-      category: "UI Design",
-      description: "信頼感を表現するため、青を基調としたシンプルで洗練されたデザインを提案。Figmaでプロトタイプを作成。",
-      image: "https://placehold.co/600x400/0070f3/white?text=IT+Corporate+Site",
-    },
-    {
-      id: 3,
-      title: "カフェ キャンペーンLP",
-      category: "Landing Page",
-      description: "季節限定メニューのLP制作。シズル感のある写真を大きく配置し、来店意欲を掻き立てる構成にしました。",
-      image: "https://placehold.co/600x400/f59e0b/white?text=Cafe+Campaign+LP",
-    },
-    {
-      id: 4,
-      title: "個人ブログテーマ開発",
-      category: "WordPress",
-      description: "読みやすさを追求したミニマルなブログテーマ。SEO対策と高速化施策を実装済み。",
-      image: "https://placehold.co/600x400/10b981/white?text=Blog+Theme+Dev",
-    },
-  ];
-
   return (
-    <main className="min-h-screen bg-slate-50 p-10">
-      
-      <div className="mb-10">
-        <Link href="/" className="text-blue-600 hover:underline font-bold">
-          ← トップへ戻る
-        </Link>
-      </div>
+    <>
+      <section className="px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-sm font-bold tracking-[0.18em] text-[#3F665C] uppercase">Works</p>
+          <h1 className="mt-4 text-4xl font-extrabold text-[#23364B] sm:text-6xl">制作実績</h1>
+          <p className="mt-7 max-w-3xl text-lg leading-9 text-slate-600">
+            現在公開している2件は、いずれも自主制作です。実案件や顧客実績ではありません。想定した利用者と目的を決め、デザインからコーディングまで制作しました。
+          </p>
+        </div>
+      </section>
 
-      <h1 className="text-4xl font-bold text-slate-900 mb-10 text-center">
-        Works
-        <span className="block text-base font-normal text-slate-500 mt-2">制作実績一覧</span>
-      </h1>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-        {works.map((work) => (
-          <div key={work.id} className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition group relative">
-            
-            {/* 画像エリア */}
-            <div className="relative h-64 w-full bg-gray-200">
-              <Image
-                src={work.image}
-                alt={work.title}
-                fill
-                className="object-cover group-hover:scale-105 transition duration-500"
-              />
-            </div>
-
-            <div className="p-6 pb-16"> {/* pb-16: ボタンのために下余白を確保 */}
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
-                {work.category}
-              </p>
-              <h2 className="text-2xl font-bold text-slate-800 mb-3">
-                {work.title}
-              </h2>
-              <p className="text-slate-600 leading-relaxed text-sm">
-                {work.description}
-              </p>
-
-              {/* ★ demoUrl がある時だけボタンを表示する */}
-              {work.demoUrl && (
-                <div className="absolute bottom-6 right-6">
-                  <a 
-                    href={work.demoUrl} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-full hover:bg-blue-600 transition shadow-lg"
-                  >
-                    実際のサイトを見る ➜
-                  </a>
+      <section className="bg-white px-5 py-20 sm:px-8 sm:py-28">
+        <div className="mx-auto max-w-7xl space-y-28">
+          {featuredWorks.map((work, index) => (
+            <article id={work.id} key={work.id} className="scroll-mt-28">
+              <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+                <div className={`relative aspect-[16/10] overflow-hidden rounded-[2rem] bg-[#E4E8E3] ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
+                  <Image src={work.image!} alt={`${work.title}のファーストビュー`} fill priority={index === 0} sizes="(max-width: 1023px) 100vw, 55vw" className="object-cover" />
                 </div>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
+                <div>
+                  <p className="text-sm font-bold text-[#3F665C]">{work.category}</p>
+                  <h2 className="mt-3 text-3xl font-bold text-[#23364B] sm:text-4xl">{work.title}</h2>
+                  <p className="mt-5 leading-8 text-slate-600">{work.summary}</p>
+                  <div className="mt-7 flex flex-wrap gap-2">
+                    {work.technologies.map((technology) => <span key={technology} className="rounded-full bg-[#E4E8E3] px-3 py-1 text-xs font-bold text-[#23364B]">{technology}</span>)}
+                  </div>
+                  {work.demoUrl && (
+                    <a href={work.demoUrl} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex rounded-full bg-[#527D70] px-6 py-3 font-bold text-white hover:bg-[#3F665C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#527D70]">
+                      デモサイトを見る <span aria-hidden="true" className="ml-2">↗</span>
+                    </a>
+                  )}
+                  {work.note && <p className="mt-3 text-xs leading-6 text-slate-500">{work.note}</p>}
+                </div>
+              </div>
+              <div className="mt-12 grid gap-8 border-t border-[#D5DDD8] pt-10 md:grid-cols-3">
+                <div><h3 className="text-sm font-bold text-[#3F665C]">想定ターゲット</h3><p className="mt-3 leading-7 text-slate-600">{work.target}</p></div>
+                <div><h3 className="text-sm font-bold text-[#3F665C]">制作目的</h3><p className="mt-3 leading-7 text-slate-600">{work.purpose}</p></div>
+                <div><h3 className="text-sm font-bold text-[#3F665C]">担当範囲</h3><p className="mt-3 leading-7 text-slate-600">{work.role}</p></div>
+              </div>
+              <div className="mt-8 rounded-2xl bg-[#F7F4ED] p-7">
+                <h3 className="font-bold text-[#23364B]">デザイン・構成上の工夫</h3>
+                <ul className="mt-4 grid gap-3 text-sm leading-7 text-slate-600 md:grid-cols-3">
+                  {work.details.map((detail) => <li key={detail} className="flex gap-3"><span className="text-[#3F665C]">●</span>{detail}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
-    </main>
+      <CtaSection title="このようなサイトを作りたい方へ。" description="掲載作品の雰囲気や構成をもとに、ご希望を伺います。作りたいものが具体的でない段階でもご相談いただけます。" />
+    </>
   );
 }
