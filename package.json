@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build --webpack",
+    "build:production": "MS_WEB_PUBLIC_URL=https://ms-web.antons-s-13.workers.dev npm run build",
     "start": "next start",
     "lint": "eslint"
   },

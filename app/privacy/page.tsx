@@ -113,6 +113,7 @@ export default function Privacy() {
           </dl>
         </section>
         <div className="mt-14 border-t border-[#CBD5D0] pt-8">
+          <p className="mb-4 text-sm text-slate-600">制定日：<time dateTime="2026-12-02">2026年12月2日</time></p>
           <Link href="/contact" className="font-bold text-[#3F665C] underline decoration-2 underline-offset-8">お問い合わせページへ戻る</Link>
         </div>
       </div>

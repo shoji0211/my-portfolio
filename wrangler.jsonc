@@ -1,8 +1,8 @@
 {
   "name": "ms-web",
   "compatibility_date": "2026-12-01",
-  "workers_dev": false,
-  "previews": {},
+  "workers_dev": true,
+  "preview_urls": false,
   "assets": {
     "directory": "./out",
     "html_handling": "auto-trailing-slash",
